@@ -1,0 +1,223 @@
+{
+  "data_audit": {
+    "raw_rows": 541909,
+    "raw_columns": 8,
+    "duplicate_rows": 5268,
+    "missing_customer_id": 135080,
+    "missing_description": 1454,
+    "cancellation_rows": 9288,
+    "non_positive_qty_rows": 10624,
+    "non_positive_price_rows": 2517,
+    "non_merchandise_rows": 2916,
+    "date_start": "2010-12-01 08:26:00",
+    "date_end": "2011-12-09 12:50:00",
+    "unique_countries_raw": 38,
+    "clean_sales_rows": 522568,
+    "clean_identified_sales_rows": 391150,
+    "clean_guest_sales_rows": 131418,
+    "clean_cancellations_rows": 8506,
+    "total_clean_revenue_gbp": 10247905.13,
+    "unique_customers_clean": 4334,
+    "unique_invoices_clean": 19773,
+    "unique_products_clean": 3912
+  },
+  "eda_kpis": {
+    "total_revenue_gbp": 10247905.13,
+    "total_orders": 19773,
+    "avg_order_value_gbp": 518.28,
+    "median_order_value_gbp": 302.2,
+    "avg_units_per_order": 281.3,
+    "uk_revenue_share_pct": 85.14,
+    "peak_full_month": "2011-11",
+    "peak_month_revenue_gbp": 1452115.98,
+    "identified_customer_cancel_rate_pct": 15.53,
+    "top_5_non_uk_markets": [
+      {
+        "country": "Netherlands",
+        "revenue_gbp": 283889.34
+      },
+      {
+        "country": "EIRE",
+        "revenue_gbp": 270850.86
+      },
+      {
+        "country": "Germany",
+        "revenue_gbp": 205381.15
+      },
+      {
+        "country": "France",
+        "revenue_gbp": 184493.0
+      },
+      {
+        "country": "Australia",
+        "revenue_gbp": 138103.81
+      }
+    ],
+    "top_5_products": [
+      {
+        "stock_code": "22423",
+        "description": "REGENCY CAKESTAND 3 TIER",
+        "revenue_gbp": 174156.54
+      },
+      {
+        "stock_code": "23843",
+        "description": "PAPER CRAFT , LITTLE BIRDIE",
+        "revenue_gbp": 168469.6
+      },
+      {
+        "stock_code": "85123A",
+        "description": "WHITE HANGING HEART T-LIGHT HOLDER",
+        "revenue_gbp": 104284.24
+      },
+      {
+        "stock_code": "47566",
+        "description": "PARTY BUNTING",
+        "revenue_gbp": 99445.23
+      },
+      {
+        "stock_code": "85099B",
+        "description": "JUMBO BAG RED RETROSPOT",
+        "revenue_gbp": 94159.81
+      }
+    ],
+    "avg_month_1_retention_pct": 20.43,
+    "avg_month_3_retention_pct": 23.26
+  },
+  "rfm_segmentation": {
+    "total_rfm_customers": 4334,
+    "optimal_k": 4,
+    "best_silhouette_score": 0.3381,
+    "segment_breakdown": [
+      {
+        "segment": "Champions",
+        "customers": 1311,
+        "revenue_gbp": 6366250.27,
+        "revenue_share_pct": 72.86,
+        "avg_recency_days": 16.9,
+        "avg_frequency": 9.34,
+        "avg_monetary_gbp": 4856.03
+      },
+      {
+        "segment": "Loyal Customers",
+        "customers": 768,
+        "revenue_gbp": 1094510.21,
+        "revenue_share_pct": 12.53,
+        "avg_recency_days": 94.8,
+        "avg_frequency": 4.03,
+        "avg_monetary_gbp": 1425.14
+      },
+      {
+        "segment": "Recent / Potential",
+        "customers": 651,
+        "revenue_gbp": 488353.09,
+        "revenue_share_pct": 5.59,
+        "avg_recency_days": 24.9,
+        "avg_frequency": 1.44,
+        "avg_monetary_gbp": 750.16
+      },
+      {
+        "segment": "Hibernating / Lost",
+        "customers": 976,
+        "revenue_gbp": 450181.8,
+        "revenue_share_pct": 5.15,
+        "avg_recency_days": 243.7,
+        "avg_frequency": 1.31,
+        "avg_monetary_gbp": 461.25
+      },
+      {
+        "segment": "At Risk",
+        "customers": 628,
+        "revenue_gbp": 337932.27,
+        "revenue_share_pct": 3.87,
+        "avg_recency_days": 83.9,
+        "avg_frequency": 1.34,
+        "avg_monetary_gbp": 538.11
+      }
+    ]
+  },
+  "churn_modeling": {
+    "observation_cutoff": "2011-09-10",
+    "total_eligible_customers": 3368,
+    "train_size": 2694,
+    "test_size": 674,
+    "churn_rate_pct": 43.02,
+    "best_model": "Random Forest",
+    "models": {
+      "Logistic Regression": {
+        "cv_roc_auc_mean": 0.7515,
+        "cv_roc_auc_std": 0.0206,
+        "test_roc_auc": 0.7179,
+        "test_pr_auc": 0.6239,
+        "test_accuracy": 0.6632,
+        "test_precision": 0.5845,
+        "test_recall": 0.7517,
+        "test_f1": 0.6576
+      },
+      "Random Forest": {
+        "cv_roc_auc_mean": 0.7439,
+        "cv_roc_auc_std": 0.0192,
+        "test_roc_auc": 0.7211,
+        "test_pr_auc": 0.6201,
+        "test_accuracy": 0.6513,
+        "test_precision": 0.5753,
+        "test_recall": 0.7241,
+        "test_f1": 0.6412
+      },
+      "HistGradientBoosting": {
+        "cv_roc_auc_mean": 0.7168,
+        "cv_roc_auc_std": 0.0136,
+        "test_roc_auc": 0.7158,
+        "test_pr_auc": 0.6165,
+        "test_accuracy": 0.6499,
+        "test_precision": 0.586,
+        "test_recall": 0.6345,
+        "test_f1": 0.6093
+      }
+    },
+    "top_5_churn_features": [
+      {
+        "feature": "recency_days",
+        "roc_auc_drop": 0.0086
+      },
+      {
+        "feature": "unique_products",
+        "roc_auc_drop": 0.0069
+      },
+      {
+        "feature": "active_months",
+        "roc_auc_drop": 0.0065
+      },
+      {
+        "feature": "recent_60d_spend_ratio",
+        "roc_auc_drop": 0.005
+      },
+      {
+        "feature": "tenure_days",
+        "roc_auc_drop": 0.0046
+      }
+    ]
+  },
+  "daily_revenue_forecast": {
+    "forecast_cutoff": "2011-10-15",
+    "train_days": 290,
+    "test_days": 55,
+    "best_model": "Random Forest",
+    "models": {
+      "Ridge Regression": {
+        "test_mae_gbp": 13438.31,
+        "test_rmse_gbp": 17617.27,
+        "test_r2": 0.4991
+      },
+      "Random Forest": {
+        "test_mae_gbp": 10665.48,
+        "test_rmse_gbp": 15757.34,
+        "test_r2": 0.5993
+      },
+      "Gradient Boosting": {
+        "test_mae_gbp": 13416.21,
+        "test_rmse_gbp": 18999.72,
+        "test_r2": 0.4174
+      }
+    }
+  }
+}
